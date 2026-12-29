@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PostgreSQL Project</title>
+</head>
+<body>
+    <h1>Job Recruitment & Application Tracking System</h1>
+
+    <h2>Create Table Queries</h2>
+    <pre id="tables">Loading...</pre>
+
+    <h2>SQL Queries</h2>
+    <pre id="queries">Loading...</pre>
+
+    <script>
+        fetch("Create%20Table.txt")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("tables").textContent = data;
+        });
+
+        fetch("Query.txt")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("queries").textContent = data;
+        });
+    </script>
+</body>
+</html>
