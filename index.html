@@ -4,65 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Tracker - PostgreSQL Project</title>
+    <title>Job Tracker - PostgreSQL</title>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
             font-family: Arial, sans-serif;
             background: #f4f6fa;
-            color: #222;
-            padding: 30px 6%;
+            padding: 30px;
         }
 
         h1 {
             color: #263b60;
-            margin-bottom: 12px;
-        }
-
-        p {
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        button {
-            padding: 12px 20px;
-            border: none;
-            background: #263b60;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #405d8a;
-        }
-
-        pre {
-            background: #171b26;
-            color: #d6e2ff;
-            padding: 20px;
-            border-radius: 8px;
-            overflow-x: auto;
-            white-space: pre;
-            min-height: 300px;
-            line-height: 1.6;
         }
 
         h2 {
-            margin: 20px 0;
+            margin-top: 30px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #ccc;
+            background: white;
         }
     </style>
 </head>
@@ -72,45 +35,17 @@
     <h1>Job Tracker - PostgreSQL Project</h1>
 
     <p>
-        A PostgreSQL-based Job Recruitment and Application
-        Tracking System to manage companies, candidates,
-        job postings and applications.
+        A PostgreSQL-based Job Recruitment and
+        Application Tracking System.
     </p>
 
-    <div class="buttons">
-        <button onclick="showSQL('CREATE TABLE.sql')">
-            CREATE TABLE
-        </button>
+    <h2>CREATE TABLE SQL</h2>
 
-        <button onclick="showSQL('QUERY.sql')">
-            SQL QUERIES
-        </button>
-    </div>
+    <iframe src="CREATE%20TABLE.sql"></iframe>
 
-    <h2 id="heading">SQL Code</h2>
+    <h2>SQL QUERIES</h2>
 
-    <pre><code id="sqlCode">Select a file to view SQL code.</code></pre>
-
-    <script>
-        function showSQL(file) {
-
-            fetch(file)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("File not found");
-                    }
-                    return response.text();
-                })
-                .then(data => {
-                    document.getElementById("sqlCode").textContent = data;
-                    document.getElementById("heading").textContent = file;
-                })
-                .catch(error => {
-                    document.getElementById("sqlCode").textContent =
-                        "Unable to load SQL file. Check the file name.";
-                });
-        }
-    </script>
+    <iframe src="QUERY.sql"></iframe>
 
 </body>
 </html>
